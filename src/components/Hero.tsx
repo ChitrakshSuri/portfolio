@@ -113,7 +113,7 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          <Ampersand className="absolute right-[3%] top-[2%] text-[clamp(5rem,17vw,19rem)] md:right-[7%] md:top-[6%]" />
+          <Ampersand className="absolute right-[3%] top-[2%] text-[clamp(5rem,18cqw,19rem)] md:right-[7%] md:top-[6%]" />
         </div>
 
         {/* floating stickers */}
