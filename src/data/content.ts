@@ -21,12 +21,25 @@ export type Project = {
   live?: string;
   repo?: string;
   image?: string;
-  art?: "pipeline" | "blog" | "mind" | "support" | "avatar" | "rag" | "medical";
+  art?: "finetune" | "pipeline" | "blog" | "mind" | "support" | "avatar" | "rag" | "medical";
   tone: "coral" | "yellow" | "mint" | "sky" | "lilac" | "pink";
 };
 
 // Newest first, ordered by last activity on GitHub.
 const rawProjects: Project[] = [
+  {
+    id: "qwen-cars",
+    title: "Qwen Fine-Tuning: Indian Cars",
+    date: "Dec 2026",
+    sort: "2026-12-05",
+    blurb:
+      "LoRA fine-tune of Qwen3.5-0.8B with Unsloth on 411 Q&A pairs about cars sold in India, trained on a free Colab T4. Validation loss fell to 0.30, yet the model still called the discontinued Ciaz a new car. The write-up covers why low loss is not factual recall, and when RAG is the better fix.",
+    tags: ["Qwen3.5", "LoRA", "Unsloth", "PEFT", "Hugging Face"],
+    live: "https://huggingface.co/chitrakshsuri/qwen35-indian-cars-lora",
+    repo: "https://github.com/ChitrakshSuri/qwen-indian-automotive-finetuning",
+    art: "finetune",
+    tone: "lilac",
+  },
   {
     id: "gpt-anatomy",
     title: "GPT Anatomy",
@@ -187,7 +200,7 @@ export const skills = [
   {
     group: "AI & ML",
     tone: "pink" as const,
-    items: ["Agentic AI", "Generative AI", "Machine learning", "Deep learning", "NLP", "Multimodal AI", "Voice & speech AI", "Text-to-SQL", "Prompt engineering"],
+    items: ["Agentic AI", "Generative AI", "Machine learning", "Deep learning", "Fine-tuning (LoRA)", "NLP", "Multimodal AI", "Voice & speech AI", "Text-to-SQL", "Prompt engineering"],
   },
   {
     group: "LLMs & models",
@@ -198,7 +211,7 @@ export const skills = [
   {
     group: "AI frameworks",
     tone: "sky" as const,
-    items: ["PyTorch", "LangChain", "LangGraph", "LiteLLM", "LlamaIndex", "LangSmith", "MCP", "LiveKit Agents", "Pipecat", "Vapi", "Inngest", "Cohere rerank", "Multi-agent", "RAG"],
+    items: ["PyTorch", "Hugging Face", "Unsloth", "PEFT", "LangChain", "LangGraph", "LiteLLM", "LlamaIndex", "LangSmith", "MCP", "LiveKit Agents", "Pipecat", "Vapi", "Inngest", "Cohere rerank", "Multi-agent", "RAG"],
   },
   { group: "Automation & tools", tone: "mint" as const, items: ["n8n", "Relevance AI", "Apify", "Git", "Linux"] },
   {

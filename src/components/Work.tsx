@@ -86,7 +86,7 @@ function SmallProject({ p, rot }: { p: Project; rot: string }) {
 }
 
 export default function Work() {
-  const [first, second, ...rest] = projects;
+  const [first, second, third, ...rest] = projects;
   return (
     <section id="work" className="wrap py-[clamp(70px,10vw,140px)]">
       <Reveal>
@@ -125,6 +125,7 @@ export default function Work() {
       <div className="mt-10 flex flex-col gap-10">
         <Reveal><BigProject p={first} /></Reveal>
         <Reveal><BigProject p={second} flip /></Reveal>
+        <Reveal><BigProject p={third} /></Reveal>
         <div className="grid gap-10 md:grid-cols-2">
           {rest.map((p, i) => (
             <Reveal key={p.id} delay={(i % 2) * 0.08} className="flex">

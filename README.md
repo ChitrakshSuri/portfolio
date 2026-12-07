@@ -11,7 +11,7 @@ A playful, pastel one-pager: giant type, a pixel-art avatar, outlined stickers a
 | --- | --- |
 | **Hero** | "think & ship" in huge type around a pixel-art avatar. The avatar and stickers move slightly in 3D with the cursor. |
 | **About** | Who I am, what I'm doing now, and how I got here. |
-| **Work** | AgentIQ (company case study) plus eight GitHub projects, newest first, each with live demo and code links. |
+| **Work** | AgentIQ (company case study) plus nine GitHub projects, newest first, each with live demo and code links. |
 | **Experience** | Prismberry, The Ladder and Dreamable as a stack of sticky cards. |
 | **Skills** | AI & ML, LLMs, AI frameworks, vector DBs, backend and tooling. |
 | **Research** | IEEE SCEECS 2026 paper, linked to IEEE Xplore. |

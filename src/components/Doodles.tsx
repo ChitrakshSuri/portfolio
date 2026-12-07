@@ -108,6 +108,22 @@ export function ProjectArt({ kind }: { kind: NonNullable<import("@/data/content"
   );
   const common = { viewBox: "0 0 360 240", className: "h-full w-full", "aria-hidden": true } as const;
 
+  if (kind === "finetune") {
+    return (
+      <svg {...common}>
+        <path d="M40 150c0-22 10-30 30-34l34-30c8-7 18-10 30-10h58c14 0 26 6 36 16l22 24c24 2 36 12 36 34v10H40z" fill="#ffe15a" {...sw} />
+        <path d="M112 90l-18 28h64V84h-24c-8 0-16 2-22 6zM170 84v34h66l-20-26c-8-6-14-8-22-8z" fill="#fff" {...sw} />
+        <circle cx="104" cy="164" r="22" fill="#fff" {...sw} />
+        <circle cx="104" cy="164" r="7" fill={INK} />
+        <circle cx="258" cy="164" r="22" fill="#fff" {...sw} />
+        <circle cx="258" cy="164" r="7" fill={INK} />
+        {box(236, 16, 108, 44, "#a8e0d2", 22)}
+        <text x="290" y="45" textAnchor="middle" fontWeight="800" fontSize="18" fill={INK} fontFamily="var(--font-body)">LoRA r=16</text>
+        <path d="M30 40c30 6 40 40 70 44M30 40v-12" fill="none" {...sw} />
+        <path d="M60 212h240" fill="none" {...sw} />
+      </svg>
+    );
+  }
   if (kind === "pipeline") {
     const nodes = ["analyze", "extract", "tickets", "review", "push", "summary"];
     return (
