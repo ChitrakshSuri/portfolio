@@ -5,7 +5,7 @@ export const profile = {
   email: "chitrakshsuri2005@gmail.com",
   linkedin: "https://www.linkedin.com/in/chitrakshsuri",
   github: "https://github.com/ChitrakshSuri",
-  resume: "https://drive.google.com/file/d/18ZSrfUY9TfI3upDD_H-QT51yiBzh7_ze/view",
+  resume: "https://drive.google.com/file/d/1W8po29bLejqoKk5126zfuynaE5KHR8T1/view",
   upwork: "https://www.upwork.com/freelancers/~015f55204594669b58",
   // link to the IEEE SCEECS paper; the research card becomes a link once this is filled in
   paper: "https://ieeexplore.ieee.org/document/11429907",
