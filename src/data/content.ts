@@ -21,12 +21,26 @@ export type Project = {
   live?: string;
   repo?: string;
   image?: string;
+  wide?: boolean; // image is 16:9: show it uncropped
   art?: "finetune" | "pipeline" | "blog" | "mind" | "support" | "avatar" | "rag" | "medical";
   tone: "coral" | "yellow" | "mint" | "sky" | "lilac" | "pink";
 };
 
 // Newest first, ordered by last activity on GitHub.
 const rawProjects: Project[] = [
+  {
+    id: "aude",
+    title: "AUDÉ: Voice & Text AI",
+    date: "Dec 2026",
+    sort: "2026-12-12",
+    blurb:
+      "A real-time voice agent and personal knowledge engine, built from scratch. Speech goes through Silero VAD, Deepgram and a LangGraph agent on Claude, then streams back as sentence-level TTS. Barge-in cancels the in-flight model call in about 10 ms. Answers come from pgvector hybrid retrieval over public, verified records only, and fail closed when the knowledge base is down. 800+ tests. Text chat runs over SSE; the voice demo is not hosted yet.",
+    tags: ["FastAPI", "WebSockets", "LangGraph", "Claude", "pgvector", "Deepgram"],
+    repo: "https://github.com/ChitrakshSuri/Voice-Agent",
+    image: "/img/aude-voice.png",
+    wide: true,
+    tone: "coral",
+  },
   {
     id: "qwen-cars",
     title: "Qwen Fine-Tuning: Indian Cars",

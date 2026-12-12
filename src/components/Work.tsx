@@ -42,29 +42,12 @@ function Media({ p, rot }: { p: Project; rot: string }) {
           width={1400}
           height={1100}
           sizes="(min-width: 1024px) 45vw, 92vw"
-          className="aspect-[4/3] w-full object-cover object-top"
+          className={`w-full object-cover object-top ${p.wide ? "aspect-[27/16]" : "aspect-[4/3]"}`}
         />
       ) : (
         <div className="aspect-[4/3] p-5">{p.art && <ProjectArt kind={p.art} />}</div>
       )}
     </div>
-  );
-}
-
-function BigProject({ p, flip }: { p: Project; flip?: boolean }) {
-  return (
-    <article className={`sticker group grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-2 lg:gap-14 lg:p-12 tone-${p.tone}`}>
-      <div className={flip ? "lg:order-2" : ""}>
-        <Media p={p} rot={flip ? "rotate-1" : "-rotate-1"} />
-      </div>
-      <div>
-        <h3 className="display text-[clamp(2.8rem,6vw,6rem)]">{p.title}</h3>
-        <p className="mt-4 text-lg font-bold">{p.date}</p>
-        <p className="mt-3 max-w-[48ch] text-lg font-medium sm:text-xl">{p.blurb}</p>
-        <Tags tags={p.tags} />
-        <Links p={p} />
-      </div>
-    </article>
   );
 }
 
@@ -86,8 +69,7 @@ function SmallProject({ p, rot }: { p: Project; rot: string }) {
 }
 
 export default function Work() {
-  const [first, second, third, ...rest] = projects;
-  return (
+    return (
     <section id="work" className="wrap py-[clamp(70px,10vw,140px)]">
       <Reveal>
         <h2 className="display text-[clamp(4rem,13vw,13rem)]">
@@ -123,11 +105,8 @@ export default function Work() {
       </Reveal>
 
       <div className="mt-10 flex flex-col gap-10">
-        <Reveal><BigProject p={first} /></Reveal>
-        <Reveal><BigProject p={second} flip /></Reveal>
-        <Reveal><BigProject p={third} /></Reveal>
         <div className="grid gap-10 md:grid-cols-2">
-          {rest.map((p, i) => (
+          {projects.map((p, i) => (
             <Reveal key={p.id} delay={(i % 2) * 0.08} className="flex">
               <div className="flex w-full">
                 <SmallProject p={p} rot={i % 2 ? "rotate-1" : "-rotate-1"} />
